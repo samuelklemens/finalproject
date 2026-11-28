@@ -43,7 +43,8 @@ class Board
         
         void printBoard() const; 
 
-        bool isValidBoard() const; //checks if the board is valid or not. ie: one king per side
+        //checks if the board is valid or not. ie: one king per side, no pawns in back rank and neither king in check
+        bool isValidBoard() const; 
 
         void clear();
 

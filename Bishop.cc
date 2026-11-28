@@ -13,7 +13,7 @@ std::vector<Position> Bishop::validMoves(const Board &board) const{
     for (int d = 0; d < 4; ++d){
         Position p{cur.x + dx[d], cur.y + dy[d]};
         while(p.validPos()){
-            Piece *target = getSquare(p);
+            Piece *target = board.getSquare(p);
             if(target){
                 if(target->isWhite() != isWhite()){
                     moves.push_back(p);
