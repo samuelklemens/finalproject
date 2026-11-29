@@ -206,6 +206,12 @@ string Game::resign()
     }
 }
 
+bool Game::isAiTurn() const
+{
+    if (whitesTurn) {return whitePlayer->isAi();}
+    else {return blackPlayer->isAi();}
+}
+
 bool Game::setupSquare(char piece, string pos)
 {
     string valid = "PNRBQKpnrbqk";

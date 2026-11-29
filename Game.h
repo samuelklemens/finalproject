@@ -25,6 +25,7 @@ class Game
         void setup();
         bool move(std::string startPos, std::string endPos, std::string promotion);
         bool aiMove();
+        bool isAiTurn() const;
         std::string resign();
         //annoying functions to acces methods in Board because communication only has acces to game
         bool setupSquare(char piece, std::string pos);

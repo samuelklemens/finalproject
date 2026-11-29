@@ -187,7 +187,12 @@ void Communication::communicate()
                         {
                             cin >> promotion;
                         }
-                        if (!game->move(startPos, endPos, promotion))
+                        if (game->isAiTurn())
+                        {
+                            cout << "Type 'move' for computer to make its move." << endl;
+                            cin.ignore(100000000, '\n');
+                        }
+                        else if (!game->move(startPos, endPos, promotion))
                         {
                             cout << "Invalid move!" << endl;
                             cin.ignore(100000000, '\n');
