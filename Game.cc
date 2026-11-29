@@ -102,7 +102,7 @@ void Game::setup()
     board->clear();
 }
 
-bool Game::move(string startPos, string endPos, string promotion)//holy code rot worst thing i wrote
+bool Game::move(string startPos, string endPos, string promotion)
 {
     string valid = "NRBQnrbq";
     string bValid = "nrbq";

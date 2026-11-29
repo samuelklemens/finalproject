@@ -8,6 +8,16 @@ Communication::Communication(Game* game) : game{game} {}
 
 Communication::~Communication() {}
 
+bool Communication::emptyCheck()
+{
+    while (cin.peek() == ' ') {cin.ignore();}
+    if(cin.peek() == '\n' || cin.peek() == EOF) 
+    {
+        return true;
+    }
+    return false;
+}
+
 void Communication::communicate()
 {   
     string command;
@@ -18,22 +28,38 @@ void Communication::communicate()
         //find what command it is and do the appropriate game command
         if (!game->isRunning() && command != "game" && command != "setup")
         {//cannot do any other command unless its setup first
-            cout << "To start game give players!." << endl;
+            cout << "To start game give players!" << endl;
+            cin.ignore(100000000, '\n');
         }
         else
         {
             if (command == "game"){//setup players with game command
                 string white, black;
-                cin >> white;
-                cin >> black;
-                if (!game->newGame(white, black))
+                if (!emptyCheck())
                 {
-                    cout << "Invalid game!" << endl;
+                    cin >> white;
+                    if (!emptyCheck())
+                    {
+                        cin >> black;
+                        if (!game->newGame(white, black))
+                        {
+                            cout << "Invalid game!" << endl;
+                            cin.ignore(100000000, '\n');
+                        }
+                        else
+                        {
+                            cout << game->printBoard();
+                            cout << game->getTurn() << endl;
+                        }
+                    }
+                    else
+                    {
+                        cout << "Invalid game!" << endl;
+                    }
                 }
                 else
                 {
-                    cout << game->printBoard();
-                    cout << game->getTurn() << endl;
+                    cout << "Invalid game!" << endl;
                 }
             } else if (command == "setup") {//setup command
                 if (!game->isRunning())
@@ -42,58 +68,86 @@ void Communication::communicate()
                     while (cin >> command)
                     {
                         if (command == "+") { //adding in setup
-                            cin >> command;
-                            if (command.length() != 1)
+                            if (emptyCheck()) 
                             {
-                                cout << "Invalid Piece Length!" << endl;
+                                cout << "Add was invalid!" << endl;
                             }
                             else
                             {
-                                piece = command[0];
-                                cin >> position;
-                                if (!game->setupSquare(piece, position))
+                                cin >> command;
+                                if (command.length() != 1)
+                                {
+                                    cout << "Invalid piece!" << endl;
+                                    cin.ignore(100000000, '\n');
+                                }
+                                else if (emptyCheck())
                                 {
                                     cout << "Add was invalid!" << endl;
                                 }
                                 else
                                 {
-                                    cout << game->printBoard();
-                                }
-                            }//end of adding in setup
+                                    piece = command[0];
+                                    cin >> position;
+                                    if (!game->setupSquare(piece, position))
+                                    {
+                                        cout << "Add was invalid!" << endl;
+                                        cin.ignore(100000000, '\n');
+                                    }
+                                    else
+                                    {
+                                        cout << game->printBoard();
+                                    }
+                                }//end of adding in setup
+                            }
                         } else if (command == "-") { // removing in setup
-                            cin >> position;
-                            if (!game->setupRemoveSquare(position))
+                            if (emptyCheck())
                             {
                                 cout << "Remove was invalid!" << endl;
                             }
                             else
                             {
-                                cout << game->printBoard();
-                            }// end removing in setup
+                                cin >> position;
+                                if (!game->setupRemoveSquare(position))
+                                {
+                                    cout << "Remove was invalid!" << endl;
+                                    cin.ignore(100000000, '\n');
+                                }
+                                else
+                                {
+                                    cout << game->printBoard();
+                                }// end removing in setup
+                            }
                         } else if (command == "=") {// whos turn in setup
-                            cin >> command;
-                            if (!game->setupTurn(command)) 
+                            if (emptyCheck())
                             {
                                 cout << "Invalid colour!" << endl;
-                            } 
-                            else 
+                            }
+                            else
                             {
-                                //cout << command << " will go first." << endl;
-                            }//end whos turn
+                                cin >> command;
+                                if (!game->setupTurn(command)) 
+                                {
+                                    cout << "Invalid colour!" << endl;
+                                    cin.ignore(100000000, '\n');
+                                }
+                            }
                         } else if (command == "done") {// done in setup
                                 if (game->done()) {break;}
                                 else
                                 {
                                     cout << "The board is invalid!" << endl;
+                                    cin.ignore(100000000, '\n');
                                 }//end done in setup
                         } else {
                             cout << "Invalid setup command!" << endl;
+                            cin.ignore(100000000, '\n');
                         }
                     }
                 }
                 else
                 {
                     cout << "Cant setup during a game!" << endl;
+                    cin.ignore(100000000, '\n');
                 }
             } else if (command == "move") {//move command
                 string startPos, endPos, promotion;
@@ -104,6 +158,7 @@ void Communication::communicate()
                     if(!game->aiMove())
                     {
                         cout << "Invalid move!" << endl;
+                        cin.ignore(100000000, '\n');
                     }
                     else
                     {
@@ -122,6 +177,7 @@ void Communication::communicate()
                     if(cin.peek() == '\n' || cin.peek() == EOF) 
                     {
                         cout << "Invalid move!" << endl;
+                        cin.ignore(100000000, '\n');
                     }
                     else
                     {
@@ -134,6 +190,7 @@ void Communication::communicate()
                         if (!game->move(startPos, endPos, promotion))
                         {
                             cout << "Invalid move!" << endl;
+                            cin.ignore(100000000, '\n');
                         }
                         else
                         {
@@ -147,12 +204,14 @@ void Communication::communicate()
                     }
                 }
             } else if (command == "resign") {//resign command
-
-                cout << game->resign() << endl;
+                string result = game->resign();
+                if (result != "") {cout << result << endl;}
             } else{//invalid command
                 cout << "Please enter valid command: 'game, setup, move, resign'!" << endl;
+                cin.ignore(100000000, '\n');
             }
         }
     }
+    cout << endl;
     cout << game->printFinalScore();
 }

@@ -11,6 +11,7 @@ class Communication
     public:
         Communication(Game* game);
         ~Communication();
+        bool emptyCheck();
         void communicate();
 };
 
