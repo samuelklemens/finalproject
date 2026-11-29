@@ -50,6 +50,7 @@ void Communication::communicate()
                         {
                             cout << game->printBoard();
                             cout << game->getTurn() << endl;
+                            if (game->getState() != "") {cout << game->getState() << endl;}
                         }
                     }
                     else

@@ -87,6 +87,14 @@ bool Game::newGame(string white, string black)
         isSetup = false;
     }
     running = true;
+    gameState = "";
+    if (!board->isInCheck(whitesTurn) && !board->hasLegalMoves(whitesTurn))
+    {
+        gameState = "Stalemate!";
+        running = false;
+        score->changeWhiteScore(0.5);
+        score->changeBlackScore(0.5);
+    }
     return true;
 }
 
